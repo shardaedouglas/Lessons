@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Vulnerable Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .nav {
+            background-color: #343a40;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+        .admin-panel {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        .vulnerability-note {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/admin">Admin</a>
+    </div>
+
+    <div class="admin-panel">
+        <h1>Admin Panel</h1>
+        <p><em>VULNERABILITY: This page demonstrates broken authorization - no admin check!</em></p>
+        
+        <div class="vulnerability-note">
+            <strong>Security Issue:</strong> This page should only be accessible to admin users, 
+            but there's no authorization check. Any logged-in user can access it.
+        </div>
+
+        <h2>All Users</h2>
+        <button onclick="loadUsers()">Load All Users</button>
+        <div id="usersContainer"></div>
+        
+        <hr style="margin: 30px 0;">
+        
+        <h2>API Testing</h2>
+        <div style="margin: 20px 0;">
+            <h3>SQL Injection Test</h3>
+            <input type="text" id="userId" placeholder="User ID (try: 1 OR 1=1)">
+            <button onclick="testSQLInjection()">Get User</button>
+            <pre id="sqlResult"></pre>
+        </div>
+        
+        <div style="margin: 20px 0;">
+            <h3>Search Users</h3>
+            <input type="text" id="searchQuery" placeholder="Search query">
+            <button onclick="searchUsers()">Search</button>
+            <pre id="searchResult"></pre>
+        </div>
+    </div>
+
+    <script>
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const users = await response.json();
+                
+                let html = '<table><tr><th>ID</th><th>Username</th><th>Email</th><th>Password (Exposed!)</th><th>Role</th></tr>';
+                users.forEach(user => {
+                    html += `<tr>
+                        <td>${user.id}</td>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td>${user.password}</td>
+                        <td>${user.role}</td>
+                    </tr>`;
+                });
+                html += '</table>';
+                
+                document.getElementById('usersContainer').innerHTML = html;
+            } catch (error) {
+                document.getElementById('usersContainer').innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        async function testSQLInjection() {
+            const userId = document.getElementById('userId').value;
+            try {
+                const response = await fetch(`/api/user/${userId}`);
+                const data = await response.json();
+                document.getElementById('sqlResult').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('sqlResult').textContent = `Error: ${error.message}`;
+            }
+        }
+
+        async function searchUsers() {
+            const query = document.getElementById('searchQuery').value;
+            try {
+                const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                document.getElementById('searchResult').textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                document.getElementById('searchResult').textContent = `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

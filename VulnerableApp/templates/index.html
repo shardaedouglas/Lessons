@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerable Application - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .warning h2 {
+            color: #856404;
+            margin-top: 0;
+        }
+        .vulnerability-list {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .vulnerability-list h3 {
+            color: #dc3545;
+        }
+        .vulnerability-list ul {
+            line-height: 1.8;
+        }
+        .nav {
+            background-color: #343a40;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: inline-block;
+        }
+        .nav a:hover {
+            background-color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="warning">
+        <h2>⚠️ WARNING: VULNERABLE APPLICATION</h2>
+        <p><strong>This application contains multiple security vulnerabilities for educational purposes only.</strong></p>
+        <p>DO NOT use this code in production. This is a demonstration application for learning security best practices.</p>
+    </div>
+
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/admin">Admin</a>
+    </div>
+
+    <div class="vulnerability-list">
+        <h1>Security Vulnerabilities in This Application</h1>
+        <p>This application demonstrates common security vulnerabilities that should be fixed during the video walkthrough.</p>
+        
+        <h3>1. SQL Injection</h3>
+        <ul>
+            <li>Direct string interpolation in SQL queries</li>
+            <li>No parameterized queries</li>
+            <li>Example endpoints: <code>/api/user/&lt;user_id&gt;</code>, <code>/api/users/by-email</code></li>
+        </ul>
+
+        <h3>2. No Input Validation</h3>
+        <ul>
+            <li>Accepting user input without validation</li>
+            <li>No sanitization of user data</li>
+            <li>Example endpoints: <code>/api/users</code>, <code>/api/search</code></li>
+        </ul>
+
+        <h3>3. Command Injection</h3>
+        <ul>
+            <li>Direct command execution from user input</li>
+            <li>No input validation or sanitization</li>
+            <li>Example endpoints: <code>/api/files/&lt;filename&gt;</code>, <code>/api/process</code></li>
+        </ul>
+
+        <h3>4. Weak Authentication</h3>
+        <ul>
+            <li>Plain text password storage and comparison</li>
+            <li>No rate limiting on login attempts</li>
+            <li>Weak password requirements</li>
+            <li>Example endpoints: <code>/api/login</code>, <code>/api/register</code></li>
+        </ul>
+
+        <h3>5. Broken Authorization</h3>
+        <ul>
+            <li>Missing role-based access control</li>
+            <li>Users can access/modify other users' data</li>
+            <li>No permission checks</li>
+            <li>Example endpoints: <code>/api/admin/users</code>, <code>/api/users/&lt;user_id&gt;</code></li>
+        </ul>
+
+        <h3>6. Insecure Data Handling</h3>
+        <ul>
+            <li>No encryption of sensitive data</li>
+            <li>Exposing passwords in API responses</li>
+            <li>Logging sensitive information</li>
+            <li>Example endpoints: <code>/api/posts</code>, <code>/api/users/&lt;user_id&gt;/profile</code></li>
+        </ul>
+
+        <h3>7. Information Disclosure</h3>
+        <ul>
+            <li>Exposing stack traces and internal errors</li>
+            <li>Revealing database structure</li>
+            <li>Path traversal vulnerabilities</li>
+            <li>Example endpoints: <code>/api/debug/user/&lt;user_id&gt;</code>, <code>/api/files/read</code></li>
+        </ul>
+
+        <h3>8. Missing Security Headers</h3>
+        <ul>
+            <li>No Content-Security-Policy</li>
+            <li>No X-Frame-Options</li>
+            <li>No Strict-Transport-Security</li>
+            <li>All pages vulnerable</li>
+        </ul>
+
+        <h3>9. Hardcoded Secrets</h3>
+        <ul>
+            <li>API keys in source code</li>
+            <li>Database passwords hardcoded</li>
+            <li>Secret keys in configuration</li>
+        </ul>
+
+        <h3>10. Insecure Session Management</h3>
+        <ul>
+            <li>No session timeout</li>
+            <li>Session data exposed</li>
+            <li>Insecure session handling</li>
+        </ul>
+
+        <h3>11. SSRF (Server-Side Request Forgery)</h3>
+        <ul>
+            <li>No URL validation</li>
+            <li>Can request internal resources</li>
+            <li>Example endpoint: <code>/api/fetch</code></li>
+        </ul>
+
+        <h3>12. Cross-Site Scripting (XSS)</h3>
+        <ul>
+            <li>No output sanitization</li>
+            <li>User content rendered without escaping</li>
+            <li>Example endpoints: <code>/api/posts/&lt;post_id&gt;</code></li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 40px; padding: 20px; background-color: white; border-radius: 5px;">
+        <h2>How to Use This Application</h2>
+        <ol>
+            <li>Install dependencies: <code>pip install -r requirements.txt</code></li>
+            <li>Run the application: <code>python vulnerable_app.py</code></li>
+            <li>Access the application at <code>http://localhost:5000</code></li>
+            <li>Use the API endpoints to explore vulnerabilities</li>
+            <li>Follow the video to learn how to fix each vulnerability</li>
+        </ol>
+    </div>
+</body>
+</html>

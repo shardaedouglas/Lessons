@@ -1,0 +1,8 @@
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.5
+Werkzeug==2.3.7
+requests==2.31.0
+
+# Note: This application intentionally uses older/less secure versions
+# for demonstration purposes. In production, always use the latest
+# secure versions of all dependencies.
